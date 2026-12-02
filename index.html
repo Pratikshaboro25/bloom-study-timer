@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom · study timer & streaks</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Bloom</div>
+  <div class="streak" title="Days in a row with at least one focus session"><span id="streakNum">0</span>-day streak</div>
+</header>
+
+<main class="layout">
+  <!-- Timer -->
+  <section class="card timer" aria-labelledby="t-h">
+    <h2 id="t-h" class="sr">Timer</h2>
+    <div class="modes" role="tablist">
+      <button class="mode on" data-mode="focus">Focus</button>
+      <button class="mode" data-mode="short">Short break</button>
+      <button class="mode" data-mode="long">Long break</button>
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="96" class="track"/>
+        <circle cx="110" cy="110" r="96" class="prog" id="prog"/>
+      </svg>
+      <div class="time" id="time" aria-live="polite">25:00</div>
+      <div class="label" id="label">Time to focus</div>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="startBtn">Start</button>
+      <button class="btn" id="resetBtn">Reset</button>
+      <button class="btn" id="skipBtn">Skip</button>
+    </div>
+    <div class="presets">
+      <span>Focus length</span>
+      <button class="chip on" data-len="25">25 min</button>
+      <button class="chip" data-len="50">50 min</button>
+      <button class="chip" data-len="90">90 min</button>
+    </div>
+    <p class="current" id="current">No task picked. Click a task to focus on it.</p>
+  </section>
+
+  <!-- Plant -->
+  <section class="card pet" aria-labelledby="p-h">
+    <h2 id="p-h">Your plant</h2>
+    <svg viewBox="0 0 160 170" class="plant" aria-label="A plant that grows as you study">
+      <ellipse cx="80" cy="160" rx="44" ry="6" fill="#000" opacity=".08"/>
+      <g id="growth"></g>
+      <path d="M50 118 h60 l-7 40 h-46 z" fill="#C9805C"/>
+      <rect x="46" y="112" width="68" height="12" rx="4" fill="#B06D4C"/>
+      <path d="M58 124 l3 30" stroke="#B06D4C" stroke-width="3" opacity=".4"/>
+    </svg>
+    <p class="stage" id="stage">Seed</p>
+    <div class="xp"><i id="xpBar"></i></div>
+    <p class="muted" id="xpText">0 / 50 XP to next stage</p>
+    <p class="say" id="say">Plant a seed: start your first session.</p>
+  </section>
+
+  <!-- Tasks -->
+  <section class="card tasks" aria-labelledby="k-h">
+    <h2 id="k-h">Today's tasks</h2>
+    <form id="taskForm" class="addrow">
+      <label class="sr" for="taskIn">New task</label>
+      <input id="taskIn" placeholder="e.g. Revise Physics: Rotational Motion" maxlength="80" autocomplete="off">
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <ul id="taskList" class="list"></ul>
+    <p class="empty" id="emptyTasks">Nothing here yet. Add what you want to study today.</p>
+  </section>
+
+  <!-- Stats -->
+  <section class="card stats" aria-labelledby="s-h">
+    <h2 id="s-h">Your study</h2>
+    <div class="nums">
+      <div><b id="todayMin">0</b><span>minutes today</span></div>
+      <div><b id="todaySess">0</b><span>sessions today</span></div>
+      <div><b id="bestStreak">0</b><span>best streak</span></div>
+    </div>
+    <h3>Last 5 weeks</h3>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span>More</span></div>
+  </section>
+</main>
+
+<footer>Made by <a href="https://github.com/Pratikshaboro25">Pratiksha Boro</a> · Your data stays in your browser.</footer>
+<script src="app.js"></script>
+</body>
+</html>
